@@ -4,7 +4,7 @@
 
 **Protection matérielle déterministe contre les courts-circuits de pont en H (*Shoot-Through*), les défaillances isolées de capteurs (TMR 2/3) et le gel logiciel du microcontrôleur (*Watchdog* synchrone)**
 
-[![Firmware C](https://img.shields.io/badge/Firmware-C_(ATmega328P)-00599C?style=for-the-badge&logo=c&logoColor=white)](./wokwi/sketch.ino)
+[![Langage C99](https://img.shields.io/badge/Langage-ISO_C99_(AVR_%26_GCC)-00599C?style=for-the-badge&logo=c&logoColor=white)](./src/safedrive.c)
 [![Logisim-Evolution](https://img.shields.io/badge/Logisim--Evolution-v5.1.0-15803D?style=for-the-badge)](./logisim/SafeDrive_HW.circ)
 [![Wokwi](https://img.shields.io/badge/Co--Simulation-Wokwi-C2410C?style=for-the-badge)](./wokwi/diagram.json)
 [![Test Vectors](https://img.shields.io/badge/Test_Vectors-19%2F19_Passed-0F766E?style=for-the-badge)](./logisim/SafeDrive_TestVectors.txt)
@@ -128,9 +128,12 @@ La conduction simultanée des deux branches du pont en H est impossible, indépe
 
 ---
 
-## 4. Firmware C et brochage matériel
+## 4. Implémentation 100 % Langage C (ISO C99) et brochage matériel
 
-Le programme embarqué [`wokwi/sketch.ino`](./wokwi/sketch.ino) implémente une machine à états finis non-bloquante (`millis()`), entretient le signal `HEARTBEAT_MCU`, permet d'injecter des fautes logicielles via des boutons dédiés et relit en permanence les sorties des portes logiques sur l'UART (`115200 bauds`).
+L'ensemble de la couche logicielle est écrit exclusivement en **C standard (ISO C99)**, sans aucune dépendance C++ ni bibliothèque `Arduino.h` :
+
+* **Modèle numérique portable et banc de test ([`src/safedrive.h`](./src/safedrive.h), [`src/safedrive.c`](./src/safedrive.c), [`src/testbench.c`](./src/testbench.c)) :** Implémente en C99 la machine à états finis du contrôleur ainsi que le modèle bit-à-bit et synchrone des trois blocs matériels, vérifié sur PC avec `gcc -std=c99 -Wall -Wextra -Werror -pedantic`.
+* **Firmware embarqué bare-metal AVR ([`wokwi/firmware.c`](./wokwi/firmware.c)) :** Point d'entrée standard `int main(void)` accédant directement aux registres matériels de l'ATmega328P (`DDRx / PORTx / PINx`), cadencé par l'interruption `TIMER0_COMPA_vect` à `1 kHz` et transmettant la télémétrie sur le registre `UDR0` (`115200 bauds`) via `vsnprintf` (`<stdio.h>`).
 
 ```mermaid
 stateDiagram-v2
@@ -148,23 +151,33 @@ stateDiagram-v2
     CPU_FREEZE_LOOP --> STATE_IDLE : Bouton MANUAL_RESET (Vert)
 ```
 
-| Broche Arduino | Signal | Direction | Fonction |
-| :---: | :--- | :---: | :--- |
-| `D2, D3, D4` | `S1, S2, S3` | Entrée | Lecture diagnostic des 3 capteurs (câblés en parallèle sur le Bloc 1) |
-| `D5` | `BTN_MODE` (Bleu) | Entrée | Cycle de fonctionnement normal : `DRIVE_FWD` $\rightarrow$ `DRIVE_REV` $\rightarrow$ `IDLE` |
-| `D6` | `BTN_BUG_SHORT` (Orange) | Entrée | Injection de faute #1 : envoi simultané `CMD_FWD = 1` et `CMD_REV = 1` |
-| `D7` | `BTN_BUG_FREEZE` (Rouge) | Entrée | Injection de faute #2 : blocage du CPU dans `while(1)` sans `HEARTBEAT` |
-| `D8` | `MANUAL_RESET` (Vert) | Entrée | Réarmement physique de la bascule RS du Watchdog et retour à `STATE_IDLE` |
-| `D9` | `HEARTBEAT_MCU` | Sortie | Impulsion de vie (`15 ms` toutes les `150 ms`) vers le `Reset` du compteur 2 bits |
-| `D10, D11` | `CMD_FWD, CMD_REV` | Sortie | Consignes logicielles envoyées au Bloc 3 |
-| `D12, D13` | `OBS_VALID, SENSOR_FAULT` | Entrée | Relecture des sorties matérielles du Bloc 1 (identification du capteur en défaut) |
-| `A0..A3` | `WDT_FAULT, MOSFET_*, ALARM` | Entrée | Relecture de l'état réel des sorties du superviseur matériel |
+| Broche ATmega328P | Registre AVR | Signal | Direction | Fonction |
+| :---: | :---: | :--- | :---: | :--- |
+| `D2, D3, D4` | `PD2..PD4` | `S1, S2, S3` | Entrée | Lecture diagnostic des 3 capteurs (câblés en parallèle sur le Bloc 1) |
+| `D5` | `PD5` | `BTN_MODE` (Bleu) | Entrée | Cycle de fonctionnement normal : `DRIVE_FWD` $\rightarrow$ `DRIVE_REV` $\rightarrow$ `IDLE` |
+| `D6` | `PD6` | `BTN_BUG_SHORT` (Orange) | Entrée | Injection de faute #1 : envoi simultané `CMD_FWD = 1` et `CMD_REV = 1` |
+| `D7` | `PD7` | `BTN_BUG_FREEZE` (Rouge) | Entrée | Injection de faute #2 : blocage du CPU dans `while(1)` sans `HEARTBEAT` |
+| `D8` | `PB0` | `MANUAL_RESET` (Vert) | Entrée | Réarmement physique de la bascule RS du Watchdog et retour à `STATE_IDLE` |
+| `D9` | `PB1` | `HEARTBEAT_MCU` | Sortie | Impulsion de vie (`15 ms` toutes les `150 ms`) vers le `Reset` du compteur 2 bits |
+| `D10, D11` | `PB2, PB3` | `CMD_FWD, CMD_REV` | Sortie | Consignes logicielles envoyées au Bloc 3 |
+| `D12, D13` | `PB4, PB5` | `OBS_VALID, SENSOR_FAULT` | Entrée | Relecture des sorties matérielles du Bloc 1 (identification du capteur en défaut) |
+| `A0..A3` | `PC0..PC3` | `WDT_FAULT, MOSFET_*, ALARM` | Entrée | Relecture de l'état réel des sorties du superviseur matériel |
 
 ---
 
 ## 5. Procédure de manipulation et de test
 
-### 5.1 Simulation logique et vecteurs de test (Logisim-evolution v5.1+)
+### 5.1 Exécution du banc de test en C99 sur PC (`gcc`)
+
+Compiler et exécuter le modèle numérique de référence et ses 19 vecteurs séquentiels avec n'importe quel compilateur C standard :
+
+```powershell
+gcc -std=c99 -Wall -Wextra -Werror -pedantic src/safedrive.c src/testbench.c -o safedrive_test
+./safedrive_test
+# Resultat : Passed = 19 / 19, Failed = 0 (Invariant Shoot-Through : VERIFIE)
+```
+
+### 5.2 Simulation logique et vecteurs de test (Logisim-evolution v5.1+)
 
 1. Ouvrir [`logisim/SafeDrive_HW.circ`](./logisim/SafeDrive_HW.circ) dans **Logisim-evolution**.
 2. Activer l'outil **Main (`Poke Tool`)** en haut à gauche pour modifier l'état des broches d'entrée :
@@ -183,10 +196,11 @@ stateDiagram-v2
      & "C:\Program Files\Logisim-evolution\logisim-evolution.exe" --test-vector main logisim/SafeDrive_TestVectors.txt logisim/SafeDrive_HW.circ
      ```
 
-### 5.2 Co-simulation Firmware C + Portes logiques (Wokwi)
+### 5.3 Co-simulation Firmware C99 + Portes logiques (Wokwi)
 
 1. Créer un projet Arduino Uno sur [Wokwi](https://wokwi.com/projects/new/arduino-uno).
-2. Copier [`wokwi/sketch.ino`](./wokwi/sketch.ino) dans l'onglet `sketch.ino` et [`wokwi/diagram.json`](./wokwi/diagram.json) dans l'onglet `diagram.json`.
+2. Vider l'onglet par défaut `sketch.ino` (0 ligne), créer un nouvel onglet nommé **`firmware.c`** (compilation stricte via `avr-gcc` en mode C) et y coller [`wokwi/firmware.c`](./wokwi/firmware.c).
+3. Coller [`wokwi/diagram.json`](./wokwi/diagram.json) dans l'onglet `diagram.json`.
 3. Lancer la simulation :
    * Basculer les interrupteurs **`S1..S3`** pour tester le masquage d'un défaut isolé puis l'arrêt sur majorité 2/3.
    * Appuyer sur le **bouton Orange** pour injecter la commande `(1, 1)` en C et vérifier le blocage du court-circuit sur les LEDs et le moniteur série.
@@ -207,6 +221,10 @@ stateDiagram-v2
 SafeDrive-HW/
 ├── README.md                                  # Présentation, synthèse logique et guide de test
 ├── LICENSE                                    # Licence MIT
+├── src/
+│   ├── safedrive.h                            # Types et prototypes ISO C99 (FSM + modèle matériel)
+│   ├── safedrive.c                            # Implémentation C99 des équations Karnaugh et bascules D/RS
+│   └── testbench.c                            # Banc de vérification unitaire C99 (19 vecteurs séquentiels)
 ├── docs/
 │   ├── CONCEPTION_LOGIQUE_KARNAUGH.md         # Tables de vérité, Karnaugh, bascules D/RS et preuve formelle
 │   └── images/
@@ -216,7 +234,7 @@ SafeDrive-HW/
 │   ├── SafeDrive_HW.circ                      # Circuit simulable sous Logisim-evolution v5.1+
 │   └── SafeDrive_TestVectors.txt              # 19 vecteurs de test séquentiels automatisés
 └── wokwi/
-    ├── sketch.ino                             # Firmware C (FSM, Heartbeat, injection de fautes, UART)
+    ├── firmware.c                             # Firmware embarqué 100% C (AVR ATmega328P, registres & UART)
     └── diagram.json                           # Schéma mixte ATmega328P + 43 composants logiques/E-S
 ```
 

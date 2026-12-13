@@ -4,5 +4,10 @@ Thumbs.db
 *.tmp
 *.bak
 
+# Compiled C binaries
+*.exe
+*.o
+*.out
+
 # Local scratch & personal notes
 docs/GUIDE_*.md
