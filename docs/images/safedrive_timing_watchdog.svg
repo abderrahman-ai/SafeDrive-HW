@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 430" width="100%" height="auto" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif">
+  <rect width="1060" height="430" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="530" y="32" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700">Chronogramme Temps Réel du Watchdog Matériel (Crash CPU while(1) &amp; Réarmement)</text>
+  <text x="530" y="52" text-anchor="middle" fill="#94a3b8" font-size="11.5">Démonstration du verrouillage par Bascule RS lorsque le microcontrôleur C cesse d'émettre HEARTBEAT_MCU</text>
+
+  <!-- Phase Background Zones -->
+  <rect x="190" y="68" width="260" height="320" fill="#10b981" fill-opacity="0.08"/>
+  <text x="320" y="86" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">1. Fonctionnement Normal (CPU Sain)</text>
+
+  <rect x="450" y="68" width="260" height="320" fill="#f59e0b" fill-opacity="0.08"/>
+  <text x="580" y="86" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="700">2. Crash CPU while(1) (Comptage 01→10→11)</text>
+
+  <rect x="710" y="68" width="200" height="320" fill="#ef4444" fill-opacity="0.10"/>
+  <text x="810" y="86" text-anchor="middle" fill="#f87171" font-size="11.5" font-weight="700">3. Verrouillage Fail-Safe</text>
+
+  <rect x="910" y="68" width="125" height="320" fill="#38bdf8" fill-opacity="0.08"/>
+  <text x="972" y="86" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700">4. Réarmement</text>
+
+  <!-- Vertical Grid Lines -->
+  <g stroke="#334155" stroke-width="1" stroke-dasharray="4,4">
+    <line x1="190" y1="68" x2="190" y2="388"/>
+    <line x1="450" y1="68" x2="450" y2="388"/>
+    <line x1="536" y1="95" x2="536" y2="388"/>
+    <line x1="623" y1="95" x2="623" y2="388"/>
+    <line x1="710" y1="68" x2="710" y2="388"/>
+    <line x1="910" y1="68" x2="910" y2="388"/>
+  </g>
+
+  <!-- Labels Left -->
+  <g fill="#e2e8f0" font-size="11.5" font-weight="600" text-anchor="end">
+    <text x="175" y="122">WDT_CLK (Horloge)</text>
+    <text x="175" y="167">HEARTBEAT_MCU</text>
+    <text x="175" y="214">Compteur Q1 Q0</text>
+    <text x="175" y="262">MANUAL_RESET</text>
+    <text x="175" y="312">WDT_FAULT (Latch RS)</text>
+    <text x="175" y="362">MOSFET_FWD (Moteur)</text>
+  </g>
+
+  <!-- Signal 1: WDT_CLK -->
+  <path d="M 190 128 H 230 V 106 H 265 V 128 H 320 V 106 H 355 V 128 H 410 V 106 H 445 V 128 H 536 V 106 H 570 V 128 H 623 V 106 H 658 V 128 H 710 V 106 H 745 V 128 H 800 V 106 H 835 V 128 H 910 V 106 H 945 V 128 H 1025" stroke="#a5b4fc" stroke-width="2" fill="none"/>
+
+  <!-- Signal 2: HEARTBEAT_MCU -->
+  <path d="M 190 173 H 275 V 151 H 295 V 173 H 365 V 151 H 385 V 173 H 965 V 151 H 985 V 173 H 1025" stroke="#38bdf8" stroke-width="2" fill="none"/>
+  <text x="580" y="165" text-anchor="middle" fill="#fca5a5" font-size="10">Plus aucun battement de cœur (CPU gelé)</text>
+
+  <!-- Signal 3: Counter Bus Q1Q0 -->
+  <g font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">
+    <rect x="190" y="198" width="260" height="24" rx="3" fill="#1e293b" stroke="#64748b"/>
+    <text x="320" y="214" fill="#cbd5e1">00 → 01 → 00 (Reset périodique)</text>
+
+    <rect x="450" y="198" width="86" height="24" rx="3" fill="#1e293b" stroke="#fbbf24"/>
+    <text x="493" y="214" fill="#fde68a">00</text>
+
+    <rect x="536" y="198" width="87" height="24" rx="3" fill="#1e293b" stroke="#fbbf24"/>
+    <text x="579" y="214" fill="#fde68a">01 (1)</text>
+
+    <rect x="623" y="198" width="87" height="24" rx="3" fill="#1e293b" stroke="#fbbf24"/>
+    <text x="666" y="214" fill="#fde68a">10 (2)</text>
+
+    <rect x="710" y="198" width="90" height="24" rx="3" fill="#7f1d1d" stroke="#ef4444"/>
+    <text x="755" y="214" fill="#fecaca">11 (3!)</text>
+
+    <rect x="800" y="198" width="110" height="24" rx="3" fill="#1e293b" stroke="#64748b"/>
+    <text x="855" y="214" fill="#94a3b8">00 → 01</text>
+
+    <rect x="910" y="198" width="115" height="24" rx="3" fill="#064e3b" stroke="#34d399"/>
+    <text x="967" y="214" fill="#a7f3d0">00 ( Sain )</text>
+  </g>
+
+  <!-- Signal 4: MANUAL_RESET -->
+  <path d="M 190 268 H 910 V 246 H 945 V 268 H 1025" stroke="#22c55e" stroke-width="2" fill="none"/>
+
+  <!-- Signal 5: WDT_FAULT -->
+  <path d="M 190 318 H 710 V 294 H 910 V 318 H 1025" stroke="#ef4444" stroke-width="2.5" fill="none"/>
+  <text x="810" y="288" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="600">Maintenu à 1 même quand Q1Q0 repasse à 00 !</text>
+
+  <!-- Signal 6: MOSFET_FWD -->
+  <path d="M 190 344 H 710 V 368 H 1025" stroke="#22c55e" stroke-width="2.5" fill="none"/>
+  <text x="320" y="362" text-anchor="middle" fill="#4ade80" font-size="10.5" font-weight="600">Moteur ON (CMD_FWD = 1)</text>
+  <text x="865" y="360" text-anchor="middle" fill="#f87171" font-size="10.5" font-weight="600">Moteur COUPÉ matériellement (0)</text>
+
+  <!-- Footer legend -->
+  <text x="530" y="412" text-anchor="middle" fill="#94a3b8" font-size="11">Sans la bascule RS, MOSFET_FWD aurait redémarré dès le retour cyclique du compteur à 00 (à t = 800).</text>
+</svg>

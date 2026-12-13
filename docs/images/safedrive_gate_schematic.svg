@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="100%" height="auto" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <!-- Main Canvas -->
+  <rect width="1120" height="620" rx="14" fill="url(#bgGrad)" stroke="#334155" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="560" y="34" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700">SafeDrive-HW — Architecture Logique Câblée (Logigramme des 3 Blocs)</text>
+  <text x="560" y="54" text-anchor="middle" fill="#94a3b8" font-size="12">Superviseur matériel déterministe intercalé entre le microcontrôleur C (ATmega328P) et le pont en H de puissance</text>
+
+  <!-- ==================== BLOC 1 : TMR 2/3 ==================== -->
+  <rect x="28" y="75" width="490" height="235" rx="10" fill="#0f291e" fill-opacity="0.55" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="44" y="98" fill="#34d399" font-size="13" font-weight="700">BLOC 1 — Voteur Majoritaire TMR (2-sur-3) &amp; Diagnostic XOR</text>
+
+  <!-- Inputs S1, S2, S3 -->
+  <rect x="44" y="122" width="52" height="22" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="70" y="137" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">S1</text>
+  <rect x="44" y="162" width="52" height="22" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="70" y="177" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">S2</text>
+  <rect x="44" y="202" width="52" height="22" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="70" y="217" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">S3</text>
+
+  <!-- 3 AND blocks & OR block for Majority -->
+  <rect x="175" y="116" width="84" height="26" rx="5" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="217" y="133" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="600">AND (S1·S2)</text>
+
+  <rect x="175" y="152" width="84" height="26" rx="5" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="217" y="169" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="600">AND (S2·S3)</text>
+
+  <rect x="175" y="188" width="84" height="26" rx="5" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="217" y="205" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="600">AND (S1·S3)</text>
+
+  <!-- 2 XOR gates for Sensor Fault -->
+  <rect x="175" y="232" width="84" height="26" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="217" y="249" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="600">XOR (S1⊕S2)</text>
+
+  <rect x="175" y="268" width="84" height="26" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="217" y="285" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="600">XOR (S2⊕S3)</text>
+
+  <!-- Input lines to AND / XOR -->
+  <path d="M 96 133 H 175 M 120 133 V 197 H 175 M 120 197 V 242 H 175" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
+  <path d="M 96 173 H 140 V 136 H 175 M 140 173 V 162 H 175 M 140 173 V 250 H 175 M 140 250 V 277 H 175" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
+  <path d="M 96 213 H 158 V 170 H 175 M 158 213 V 206 H 175 M 158 213 V 286 H 175" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
+
+  <!-- OR gate for OBS_VALID -->
+  <rect x="305" y="148" width="74" height="34" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
+  <text x="342" y="169" text-anchor="middle" fill="#ecfdf5" font-size="12" font-weight="700">OR (+)</text>
+  <path d="M 259 129 H 285 V 156 H 305 M 259 165 H 305 M 259 201 H 285 V 174 H 305" stroke="#10b981" stroke-width="1.6" fill="none"/>
+
+  <!-- OR gate for SENSOR_FAULT -->
+  <rect x="305" y="248" width="74" height="34" rx="6" fill="#78350f" stroke="#fbbf24" stroke-width="1.8"/>
+  <text x="342" y="269" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">OR (+)</text>
+  <path d="M 259 245 H 285 V 258 H 305 M 259 281 H 285 V 272 H 305" stroke="#f59e0b" stroke-width="1.6" fill="none"/>
+
+  <!-- Bloc 1 Outputs -->
+  <rect x="405" y="152" width="98" height="26" rx="4" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+  <text x="454" y="169" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">OBS_VALID (O)</text>
+  <line x1="379" y1="165" x2="405" y2="165" stroke="#22c55e" stroke-width="2"/>
+
+  <rect x="405" y="252" width="98" height="26" rx="4" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="454" y="269" text-anchor="middle" fill="#fef3c7" font-size="10.5" font-weight="700">SENSOR_FAULT</text>
+  <line x1="379" y1="265" x2="405" y2="265" stroke="#f59e0b" stroke-width="2"/>
+
+
+  <!-- ==================== BLOC 2 : WATCHDOG ==================== -->
+  <rect x="28" y="330" width="490" height="265" rx="10" fill="#1e1b4b" fill-opacity="0.55" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="44" y="353" fill="#a5b4fc" font-size="13" font-weight="700">BLOC 2 — Watchdog Synchrone (Compteur 2-bits Bascules D + Latch RS)</text>
+
+  <!-- Inputs WDT_CLK, HEARTBEAT, MANUAL_RESET -->
+  <rect x="44" y="382" width="98" height="24" rx="4" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="93" y="398" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="600">WDT_CLK (2 Hz)</text>
+
+  <rect x="44" y="478" width="98" height="24" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="93" y="494" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="600">HEARTBEAT_MCU</text>
+
+  <rect x="44" y="528" width="98" height="24" rx="4" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="93" y="544" text-anchor="middle" fill="#bbf7d0" font-size="10.5" font-weight="600">MANUAL_RESET</text>
+
+  <!-- DFF0 & DFF1 -->
+  <rect x="175" y="376" width="82" height="74" rx="6" fill="#1e293b" stroke="#a5b4fc" stroke-width="1.8"/>
+  <text x="216" y="395" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="700">Bascule D0</text>
+  <text x="216" y="413" text-anchor="middle" fill="#94a3b8" font-size="10">D0 = Q̄0</text>
+  <text x="216" y="438" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="600">Sortie Q0</text>
+
+  <rect x="285" y="376" width="88" height="74" rx="6" fill="#1e293b" stroke="#a5b4fc" stroke-width="1.8"/>
+  <text x="329" y="395" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="700">Bascule D1</text>
+  <text x="329" y="413" text-anchor="middle" fill="#94a3b8" font-size="10">D1 = Q1⊕Q0</text>
+  <text x="329" y="438" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="600">Sortie Q1</text>
+
+  <!-- OR Reset for DFFs -->
+  <rect x="195" y="484" width="76" height="28" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="233" y="502" text-anchor="middle" fill="#bae6fd" font-size="10.5" font-weight="600">OR (Reset)</text>
+  <path d="M 142 490 H 195 M 142 540 H 170 V 504 H 195" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
+  <path d="M 233 484 V 450 M 233 466 H 329 V 450" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
+  <path d="M 142 394 H 175 M 160 394 V 366 H 272 V 394 H 285" stroke="#818cf8" stroke-width="1.5" fill="none"/>
+  <line x1="257" y1="413" x2="285" y2="413" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <!-- AND (Q1.Q0 = TIMEOUT) & RS Latch -->
+  <rect x="395" y="392" width="105" height="32" rx="5" fill="#450a0a" stroke="#f87171" stroke-width="1.5"/>
+  <text x="447" y="412" text-anchor="middle" fill="#fecaca" font-size="10.5" font-weight="700">TIMEOUT = Q1·Q0</text>
+  <line x1="373" y1="408" x2="395" y2="408" stroke="#f87171" stroke-width="1.8"/>
+
+  <rect x="382" y="464" width="122" height="72" rx="6" fill="#31102f" stroke="#f43f5e" stroke-width="1.8"/>
+  <text x="443" y="485" text-anchor="middle" fill="#fda4af" font-size="11.5" font-weight="700">Bascule RS (Latch)</text>
+  <text x="443" y="503" text-anchor="middle" fill="#e2e8f0" font-size="10">S = TIMEOUT | R = RESET</text>
+  <text x="443" y="523" text-anchor="middle" fill="#fb7185" font-size="11" font-weight="700">WDT_FAULT (W)</text>
+
+  <path d="M 447 424 V 464" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+  <path d="M 170 540 H 443 V 536" stroke="#22c55e" stroke-width="1.6" fill="none"/>
+  <text x="275" y="575" text-anchor="middle" fill="#94a3b8" font-size="10.5">Compteur : 00 → 01 → 10 → 11 (verrouille W=1 jusqu'à MANUAL_RESET)</text>
+
+
+  <!-- ==================== BLOC 3 : H-BRIDGE INTERLOCK ==================== -->
+  <rect x="558" y="75" width="534" height="520" rx="10" fill="#172554" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="576" y="98" fill="#7dd3fc" font-size="13" font-weight="700">BLOC 3 — Verrouillage Karnaugh Anti-Shoot-Through (Pont en H)</text>
+
+  <!-- MCU Commands -->
+  <rect x="578" y="135" width="120" height="28" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="638" y="153" text-anchor="middle" fill="#e0f2fe" font-size="11.5" font-weight="700">CMD_FWD (F)</text>
+
+  <rect x="578" y="185" width="120" height="28" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="638" y="203" text-anchor="middle" fill="#e0f2fe" font-size="11.5" font-weight="700">CMD_REV (R)</text>
+
+  <!-- Inter-block routing arrows -->
+  <path d="M 503 165 H 536 V 250 H 578" stroke="#22c55e" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <rect x="578" y="236" width="120" height="28" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="638" y="254" text-anchor="middle" fill="#d1fae5" font-size="11" font-weight="700">OBS_VALID (O)</text>
+
+  <path d="M 504 500 H 544 V 300 H 578" stroke="#ef4444" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+  <rect x="578" y="286" width="120" height="28" rx="5" fill="#450a0a" stroke="#f87171" stroke-width="1.5"/>
+  <text x="638" y="304" text-anchor="middle" fill="#fee2e2" font-size="11" font-weight="700">WDT_FAULT (W)</text>
+
+  <!-- Karnaugh Logic Synthesis Boxes -->
+  <rect x="745" y="140" width="175" height="64" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+  <text x="832" y="164" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="700">AND Marche Avant</text>
+  <text x="832" y="188" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">F · R̄ · Ō · W̄</text>
+
+  <rect x="745" y="232" width="175" height="68" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="832" y="255" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">AND Marche Arrière</text>
+  <text x="832" y="277" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">F̄ · R · W̄</text>
+  <text x="832" y="293" text-anchor="middle" fill="#94a3b8" font-size="9.5">(O éliminé : recul de dégagement)</text>
+
+  <rect x="745" y="335" width="175" height="68" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  <text x="832" y="358" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">Logique d'Alarme</text>
+  <text x="832" y="381" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="700">(F·R) + W + SENSOR_FAULT</text>
+
+  <!-- Connections inside Bloc 3 -->
+  <path d="M 698 149 H 745 M 698 199 H 722 V 172 H 745 M 698 250 H 730 V 184 H 745 M 698 300 H 737 V 194 H 745" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <path d="M 722 199 V 265 H 745 M 714 149 V 250 H 745 M 737 300 V 280 H 745" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <path d="M 714 250 V 355 H 745 M 737 300 V 370 H 745" stroke="#64748b" stroke-width="1.5" fill="none"/>
+  <path d="M 503 265 H 526 V 388 H 745" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3" fill="none"/>
+
+  <!-- Final Actuator Outputs -->
+  <rect x="952" y="153" width="122" height="38" rx="6" fill="#065f46" stroke="#22c55e" stroke-width="2"/>
+  <text x="1013" y="177" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">MOSFET_FWD</text>
+  <line x1="920" y1="172" x2="952" y2="172" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+
+  <rect x="952" y="247" width="122" height="38" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+  <text x="1013" y="271" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">MOSFET_REV</text>
+  <line x1="920" y1="266" x2="952" y2="266" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <rect x="952" y="350" width="122" height="38" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
+  <text x="1013" y="374" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">SYS_ALARM</text>
+  <line x1="920" y1="369" x2="952" y2="369" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+
+  <!-- Invariant Proof Callout Box inside Bloc 3 -->
+  <rect x="578" y="432" width="496" height="142" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="826" y="458" text-anchor="middle" fill="#38bdf8" font-size="12.5" font-weight="700">Invariant Formel de Sécurité Matérielle (Zéro Court-Circuit)</text>
+  <text x="826" y="486" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="Consolas, monospace">MOSFET_FWD · MOSFET_REV = (F · R̄ · Ō · W̄) · (F̄ · R · W̄)</text>
+  <text x="826" y="514" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="700" font-family="Consolas, monospace">= (F · F̄) · (R · R̄) · Ō · W̄  ≡  0   ∀ (F, R, O, W) ∈ {0, 1}⁴</text>
+  <text x="826" y="548" text-anchor="middle" fill="#94a3b8" font-size="11">Même si le code C envoie la commande suicide (1, 1) ou fige en while(1), le pont en H est physiquement protégé.</text>
+</svg>

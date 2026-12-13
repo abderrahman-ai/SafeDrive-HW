@@ -1,0 +1,31 @@
+<set> <seq> S1_Capteur1 S2_Capteur2 S3_Capteur3 CMD_FWD CMD_REV WDT_CLK HEARTBEAT_MCU MANUAL_RESET OBS_VALID SENSOR_FAULT CNT_Q1 CNT_Q0 WDT_FAULT MOSFET_FWD MOSFET_REV SYS_ALARM
+# 1. Reset initial
+1 1 0 0 0 1 0 0 0 1 0 0 0 0 0 1 0 0
+# 2. Marche avant normale (0 capteur)
+1 2 0 0 0 1 0 0 0 0 0 0 0 0 0 1 0 0
+# 3. 1 capteur bruite (S1=1 seul) -> TMR masque la panne! MOSFET_FWD reste a 1, SENSOR_FAULT=1
+1 3 1 0 0 1 0 0 0 0 0 1 0 0 0 1 0 1
+# 4. Vrai obstacle (S1=1, S2=1) -> OBS_VALID=1 -> MOSFET_FWD coupe (0)!
+1 4 1 1 0 1 0 0 0 0 1 1 0 0 0 0 0 1
+# 5. Degagement marche arriere devant obstacle (CMD_FWD=0, CMD_REV=1) -> MOSFET_REV=1 autorise!
+1 5 1 1 1 0 1 0 0 0 1 0 0 0 0 0 1 0
+# 6. Bug logiciel Shoot-Through (CMD_FWD=1, CMD_REV=1) -> LES DEUX MOSFET COUPES (0, 0) + SYS_ALARM=1!
+1 6 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 1
+# 7. Watchdog : Tick 1 (00 -> 01), moteur FWD tourne encore
+1 7 0 0 0 1 0 1 0 0 0 0 0 1 0 1 0 0
+1 8 0 0 0 1 0 0 0 0 0 0 0 1 0 1 0 0
+# 8. Watchdog : Heartbeat du C -> remet compteur a 00!
+1 9 0 0 0 1 0 0 1 0 0 0 0 0 0 1 0 0
+1 10 0 0 0 1 0 0 0 0 0 0 0 0 0 1 0 0
+# 9. Crash CPU (plus de Heartbeat) : 3 fronts d'horloge -> 01 -> 10 -> 11 -> WDT_FAULT=1 -> MOSFET_FWD=0!
+1 11 0 0 0 1 0 1 0 0 0 0 0 1 0 1 0 0
+1 12 0 0 0 1 0 0 0 0 0 0 0 1 0 1 0 0
+1 13 0 0 0 1 0 1 0 0 0 0 1 0 0 1 0 0
+1 14 0 0 0 1 0 0 0 0 0 0 1 0 0 1 0 0
+1 15 0 0 0 1 0 1 0 0 0 0 1 1 1 0 0 1
+1 16 0 0 0 1 0 0 0 0 0 0 1 1 1 0 0 1
+# 10. 4eme front d'horloge : le compteur repasse a 00 MAIS la bascule RS garde WDT_FAULT=1 et MOSFET_FWD=0!
+1 17 0 0 0 1 0 1 0 0 0 0 0 0 1 0 0 1
+# 11. Rearmement operateur MANUAL_RESET=1 puis 0 -> WDT_FAULT=0, moteur repart!
+1 18 0 0 0 1 0 0 0 1 0 0 0 0 0 1 0 0
+1 19 0 0 0 1 0 0 0 0 0 0 0 0 0 1 0 0

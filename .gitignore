@@ -1,0 +1,8 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Local scratch & personal notes
+docs/GUIDE_*.md

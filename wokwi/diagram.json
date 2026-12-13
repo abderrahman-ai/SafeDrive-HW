@@ -1,0 +1,433 @@
+{
+  "version": 1,
+  "author": "Abderrahman Azzik",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 240,
+      "left": 20,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_s1",
+      "top": 40,
+      "left": 40,
+      "attrs": { "bounce": "0" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_s2",
+      "top": 40,
+      "left": 120,
+      "attrs": { "bounce": "0" }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "sw_s3",
+      "top": 40,
+      "left": 200,
+      "attrs": { "bounce": "0" }
+    },
+
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_mode",
+      "top": 120,
+      "left": 20,
+      "attrs": { "color": "blue", "label": "MODE (FWD/REV/STOP)", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_bug_short",
+      "top": 120,
+      "left": 110,
+      "attrs": { "color": "orange", "label": "BUG C (1,1)", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_bug_freeze",
+      "top": 120,
+      "left": 200,
+      "attrs": { "color": "red", "label": "CRASH CPU while(1)", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_hw_reset",
+      "top": 120,
+      "left": 290,
+      "attrs": { "color": "green", "label": "MANUAL_RESET", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pulldown",
+      "top": 195,
+      "left": 295,
+      "attrs": { "value": "10000" }
+    },
+
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "and_s12",
+      "top": 20,
+      "left": 420,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "and_s23",
+      "top": 70,
+      "left": 420,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "and_s13",
+      "top": 120,
+      "left": 420,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "or_tmr1",
+      "top": 45,
+      "left": 530,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "or_tmr2",
+      "top": 85,
+      "left": 640,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "xor_s12",
+      "top": 180,
+      "left": 420,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "xor_s23",
+      "top": 230,
+      "left": 420,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "or_sf",
+      "top": 205,
+      "left": 550,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-clock-generator",
+      "id": "clk_wdt",
+      "top": 320,
+      "left": 380,
+      "attrs": { "frequency": "2" }
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "or_rst",
+      "top": 430,
+      "left": 380,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-dsr",
+      "id": "dff0",
+      "top": 320,
+      "left": 490,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "not_q0",
+      "top": 385,
+      "left": 490,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-xor-2",
+      "id": "xor_cnt",
+      "top": 330,
+      "left": 600,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-dsr",
+      "id": "dff1",
+      "top": 320,
+      "left": 710,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "and_to",
+      "top": 430,
+      "left": 600,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-flip-flop-dsr",
+      "id": "latch_wdt",
+      "top": 430,
+      "left": 710,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-gate-not",
+      "id": "not_f",
+      "top": 30,
+      "left": 830,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "not_r",
+      "top": 80,
+      "left": 830,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "not_o",
+      "top": 130,
+      "left": 830,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-not",
+      "id": "not_w",
+      "top": 180,
+      "left": 830,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "and_freq",
+      "top": 30,
+      "left": 940,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "and_fenv",
+      "top": 90,
+      "left": 940,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "and_mfwd",
+      "top": 60,
+      "left": 1050,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "and_rreq",
+      "top": 160,
+      "left": 940,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "and_mrev",
+      "top": 175,
+      "left": 1050,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-and-2",
+      "id": "and_shoot",
+      "top": 250,
+      "left": 940,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "or_alm1",
+      "top": 270,
+      "left": 1050,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gate-or-2",
+      "id": "or_alm2",
+      "top": 310,
+      "left": 1150,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-led",
+      "id": "led_fwd",
+      "top": 40,
+      "left": 1270,
+      "attrs": { "color": "limegreen", "label": "MOSFET_FWD (Avant)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_rev",
+      "top": 140,
+      "left": 1270,
+      "attrs": { "color": "dodgerblue", "label": "MOSFET_REV (Arriere)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_obs",
+      "top": 240,
+      "left": 1270,
+      "attrs": { "color": "orange", "label": "OBS_VALID (TMR 2/3)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_q0",
+      "top": 340,
+      "left": 1240,
+      "attrs": { "color": "yellow", "label": "CNT_Q0" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_q1",
+      "top": 340,
+      "left": 1310,
+      "attrs": { "color": "yellow", "label": "CNT_Q1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_wdt",
+      "top": 430,
+      "left": 1240,
+      "attrs": { "color": "red", "label": "WDT_FAULT" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alarm",
+      "top": 430,
+      "left": 1320,
+      "attrs": { "color": "red", "label": "SYS_ALARM" }
+    }
+  ],
+  "connections": [
+    [ "sw_s1:1", "uno:GND.1", "black", [] ],
+    [ "sw_s1:3", "uno:5V", "red", [] ],
+    [ "sw_s2:1", "uno:GND.1", "black", [] ],
+    [ "sw_s2:3", "uno:5V", "red", [] ],
+    [ "sw_s3:1", "uno:GND.1", "black", [] ],
+    [ "sw_s3:3", "uno:5V", "red", [] ],
+
+    [ "sw_s1:2", "uno:2", "cyan", [] ],
+    [ "sw_s2:2", "uno:3", "cyan", [] ],
+    [ "sw_s3:2", "uno:4", "cyan", [] ],
+
+    [ "btn_mode:1.l", "uno:5", "blue", [] ],
+    [ "btn_mode:2.l", "uno:GND.1", "black", [] ],
+    [ "btn_bug_short:1.l", "uno:6", "orange", [] ],
+    [ "btn_bug_short:2.l", "uno:GND.1", "black", [] ],
+    [ "btn_bug_freeze:1.l", "uno:7", "red", [] ],
+    [ "btn_bug_freeze:2.l", "uno:GND.1", "black", [] ],
+
+    [ "btn_hw_reset:1.l", "uno:5V", "red", [] ],
+    [ "btn_hw_reset:2.l", "r_pulldown:1", "green", [] ],
+    [ "r_pulldown:2", "uno:GND.1", "black", [] ],
+    [ "btn_hw_reset:2.l", "uno:8", "green", [] ],
+
+    [ "sw_s1:2", "and_s12:A", "cyan", [] ],
+    [ "sw_s2:2", "and_s12:B", "cyan", [] ],
+    [ "sw_s2:2", "and_s23:A", "cyan", [] ],
+    [ "sw_s3:2", "and_s23:B", "cyan", [] ],
+    [ "sw_s1:2", "and_s13:A", "cyan", [] ],
+    [ "sw_s3:2", "and_s13:B", "cyan", [] ],
+    [ "and_s12:OUT", "or_tmr1:A", "orange", [] ],
+    [ "and_s23:OUT", "or_tmr1:B", "orange", [] ],
+    [ "or_tmr1:OUT", "or_tmr2:A", "orange", [] ],
+    [ "and_s13:OUT", "or_tmr2:B", "orange", [] ],
+
+    [ "sw_s1:2", "xor_s12:A", "cyan", [] ],
+    [ "sw_s2:2", "xor_s12:B", "cyan", [] ],
+    [ "sw_s2:2", "xor_s23:A", "cyan", [] ],
+    [ "sw_s3:2", "xor_s23:B", "cyan", [] ],
+    [ "xor_s12:OUT", "or_sf:A", "gold", [] ],
+    [ "xor_s23:OUT", "or_sf:B", "gold", [] ],
+
+    [ "uno:9", "or_rst:A", "limegreen", [] ],
+    [ "btn_hw_reset:2.l", "or_rst:B", "green", [] ],
+
+    [ "clk_wdt:CLK", "dff0:CLK", "purple", [] ],
+    [ "clk_wdt:CLK", "dff1:CLK", "purple", [] ],
+    [ "dff0:Q", "not_q0:IN", "yellow", [] ],
+    [ "not_q0:OUT", "dff0:D", "yellow", [] ],
+    [ "or_rst:OUT", "dff0:R", "green", [] ],
+    [ "uno:GND.2", "dff0:S", "black", [] ],
+
+    [ "dff0:Q", "xor_cnt:A", "yellow", [] ],
+    [ "dff1:Q", "xor_cnt:B", "yellow", [] ],
+    [ "xor_cnt:OUT", "dff1:D", "yellow", [] ],
+    [ "or_rst:OUT", "dff1:R", "green", [] ],
+    [ "uno:GND.2", "dff1:S", "black", [] ],
+
+    [ "dff0:Q", "and_to:A", "yellow", [] ],
+    [ "dff1:Q", "and_to:B", "yellow", [] ],
+    [ "and_to:OUT", "latch_wdt:S", "red", [] ],
+    [ "btn_hw_reset:2.l", "latch_wdt:R", "green", [] ],
+    [ "uno:GND.2", "latch_wdt:D", "black", [] ],
+    [ "uno:GND.2", "latch_wdt:CLK", "black", [] ],
+
+    [ "uno:10", "not_f:IN", "limegreen", [] ],
+    [ "uno:11", "not_r:IN", "dodgerblue", [] ],
+    [ "or_tmr2:OUT", "not_o:IN", "orange", [] ],
+    [ "latch_wdt:Q", "not_w:IN", "red", [] ],
+
+    [ "uno:10", "and_freq:A", "limegreen", [] ],
+    [ "not_r:OUT", "and_freq:B", "limegreen", [] ],
+    [ "not_o:OUT", "and_fenv:A", "limegreen", [] ],
+    [ "not_w:OUT", "and_fenv:B", "limegreen", [] ],
+    [ "and_freq:OUT", "and_mfwd:A", "limegreen", [] ],
+    [ "and_fenv:OUT", "and_mfwd:B", "limegreen", [] ],
+
+    [ "not_f:OUT", "and_rreq:A", "dodgerblue", [] ],
+    [ "uno:11", "and_rreq:B", "dodgerblue", [] ],
+    [ "and_rreq:OUT", "and_mrev:A", "dodgerblue", [] ],
+    [ "not_w:OUT", "and_mrev:B", "dodgerblue", [] ],
+
+    [ "uno:10", "and_shoot:A", "red", [] ],
+    [ "uno:11", "and_shoot:B", "red", [] ],
+    [ "and_shoot:OUT", "or_alm1:A", "red", [] ],
+    [ "latch_wdt:Q", "or_alm1:B", "red", [] ],
+    [ "or_alm1:OUT", "or_alm2:A", "red", [] ],
+    [ "or_sf:OUT", "or_alm2:B", "red", [] ],
+
+    [ "or_tmr2:OUT", "uno:12", "orange", [] ],
+    [ "or_sf:OUT", "uno:13", "gold", [] ],
+    [ "latch_wdt:Q", "uno:A0", "red", [] ],
+    [ "and_mfwd:OUT", "uno:A1", "limegreen", [] ],
+    [ "and_mrev:OUT", "uno:A2", "dodgerblue", [] ],
+    [ "or_alm2:OUT", "uno:A3", "red", [] ],
+
+    [ "and_mfwd:OUT", "led_fwd:A", "limegreen", [] ],
+    [ "led_fwd:C", "uno:GND.3", "black", [] ],
+    [ "and_mrev:OUT", "led_rev:A", "dodgerblue", [] ],
+    [ "led_rev:C", "uno:GND.3", "black", [] ],
+    [ "or_tmr2:OUT", "led_obs:A", "orange", [] ],
+    [ "led_obs:C", "uno:GND.3", "black", [] ],
+    [ "dff0:Q", "led_q0:A", "yellow", [] ],
+    [ "led_q0:C", "uno:GND.3", "black", [] ],
+    [ "dff1:Q", "led_q1:A", "yellow", [] ],
+    [ "led_q1:C", "uno:GND.3", "black", [] ],
+    [ "latch_wdt:Q", "led_wdt:A", "red", [] ],
+    [ "led_wdt:C", "uno:GND.3", "black", [] ],
+    [ "or_alm2:OUT", "led_alarm:A", "red", [] ],
+    [ "led_alarm:C", "uno:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}
