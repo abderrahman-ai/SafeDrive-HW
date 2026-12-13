@@ -1,189 +1,324 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="100%" height="auto" font-family="Segoe UI, Inter, system-ui, -apple-system, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 85 1360 658" width="100%" height="auto" font-family="Consolas, 'Courier New', monospace">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
-    </marker>
-    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
-    </marker>
-    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
-    </marker>
-    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
-    </marker>
+    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="0" cy="0" r="0.65" fill="#d1d5db"/>
+    </pattern>
   </defs>
-
-  <!-- Main Canvas -->
-  <rect width="1120" height="620" rx="14" fill="url(#bgGrad)" stroke="#334155" stroke-width="2"/>
-
-  <!-- Header -->
-  <text x="560" y="34" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700">SafeDrive-HW — Architecture Logique Câblée (Logigramme des 3 Blocs)</text>
-  <text x="560" y="54" text-anchor="middle" fill="#94a3b8" font-size="12">Superviseur matériel déterministe intercalé entre le microcontrôleur C (ATmega328P) et le pont en H de puissance</text>
-
-  <!-- ==================== BLOC 1 : TMR 2/3 ==================== -->
-  <rect x="28" y="75" width="490" height="235" rx="10" fill="#0f291e" fill-opacity="0.55" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6,3"/>
-  <text x="44" y="98" fill="#34d399" font-size="13" font-weight="700">BLOC 1 — Voteur Majoritaire TMR (2-sur-3) &amp; Diagnostic XOR</text>
-
-  <!-- Inputs S1, S2, S3 -->
-  <rect x="44" y="122" width="52" height="22" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="70" y="137" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">S1</text>
-  <rect x="44" y="162" width="52" height="22" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="70" y="177" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">S2</text>
-  <rect x="44" y="202" width="52" height="22" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="70" y="217" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">S3</text>
-
-  <!-- 3 AND blocks & OR block for Majority -->
-  <rect x="175" y="116" width="84" height="26" rx="5" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
-  <text x="217" y="133" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="600">AND (S1·S2)</text>
-
-  <rect x="175" y="152" width="84" height="26" rx="5" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
-  <text x="217" y="169" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="600">AND (S2·S3)</text>
-
-  <rect x="175" y="188" width="84" height="26" rx="5" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
-  <text x="217" y="205" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="600">AND (S1·S3)</text>
-
-  <!-- 2 XOR gates for Sensor Fault -->
-  <rect x="175" y="232" width="84" height="26" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="217" y="249" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="600">XOR (S1⊕S2)</text>
-
-  <rect x="175" y="268" width="84" height="26" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="217" y="285" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="600">XOR (S2⊕S3)</text>
-
-  <!-- Input lines to AND / XOR -->
-  <path d="M 96 133 H 175 M 120 133 V 197 H 175 M 120 197 V 242 H 175" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
-  <path d="M 96 173 H 140 V 136 H 175 M 140 173 V 162 H 175 M 140 173 V 250 H 175 M 140 250 V 277 H 175" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
-  <path d="M 96 213 H 158 V 170 H 175 M 158 213 V 206 H 175 M 158 213 V 286 H 175" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
-
-  <!-- OR gate for OBS_VALID -->
-  <rect x="305" y="148" width="74" height="34" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1.8"/>
-  <text x="342" y="169" text-anchor="middle" fill="#ecfdf5" font-size="12" font-weight="700">OR (+)</text>
-  <path d="M 259 129 H 285 V 156 H 305 M 259 165 H 305 M 259 201 H 285 V 174 H 305" stroke="#10b981" stroke-width="1.6" fill="none"/>
-
-  <!-- OR gate for SENSOR_FAULT -->
-  <rect x="305" y="248" width="74" height="34" rx="6" fill="#78350f" stroke="#fbbf24" stroke-width="1.8"/>
-  <text x="342" y="269" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">OR (+)</text>
-  <path d="M 259 245 H 285 V 258 H 305 M 259 281 H 285 V 272 H 305" stroke="#f59e0b" stroke-width="1.6" fill="none"/>
-
-  <!-- Bloc 1 Outputs -->
-  <rect x="405" y="152" width="98" height="26" rx="4" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
-  <text x="454" y="169" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">OBS_VALID (O)</text>
-  <line x1="379" y1="165" x2="405" y2="165" stroke="#22c55e" stroke-width="2"/>
-
-  <rect x="405" y="252" width="98" height="26" rx="4" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
-  <text x="454" y="269" text-anchor="middle" fill="#fef3c7" font-size="10.5" font-weight="700">SENSOR_FAULT</text>
-  <line x1="379" y1="265" x2="405" y2="265" stroke="#f59e0b" stroke-width="2"/>
-
-
-  <!-- ==================== BLOC 2 : WATCHDOG ==================== -->
-  <rect x="28" y="330" width="490" height="265" rx="10" fill="#1e1b4b" fill-opacity="0.55" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="6,3"/>
-  <text x="44" y="353" fill="#a5b4fc" font-size="13" font-weight="700">BLOC 2 — Watchdog Synchrone (Compteur 2-bits Bascules D + Latch RS)</text>
-
-  <!-- Inputs WDT_CLK, HEARTBEAT, MANUAL_RESET -->
-  <rect x="44" y="382" width="98" height="24" rx="4" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
-  <text x="93" y="398" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="600">WDT_CLK (2 Hz)</text>
-
-  <rect x="44" y="478" width="98" height="24" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="93" y="494" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="600">HEARTBEAT_MCU</text>
-
-  <rect x="44" y="528" width="98" height="24" rx="4" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="93" y="544" text-anchor="middle" fill="#bbf7d0" font-size="10.5" font-weight="600">MANUAL_RESET</text>
-
-  <!-- DFF0 & DFF1 -->
-  <rect x="175" y="376" width="82" height="74" rx="6" fill="#1e293b" stroke="#a5b4fc" stroke-width="1.8"/>
-  <text x="216" y="395" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="700">Bascule D0</text>
-  <text x="216" y="413" text-anchor="middle" fill="#94a3b8" font-size="10">D0 = Q̄0</text>
-  <text x="216" y="438" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="600">Sortie Q0</text>
-
-  <rect x="285" y="376" width="88" height="74" rx="6" fill="#1e293b" stroke="#a5b4fc" stroke-width="1.8"/>
-  <text x="329" y="395" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="700">Bascule D1</text>
-  <text x="329" y="413" text-anchor="middle" fill="#94a3b8" font-size="10">D1 = Q1⊕Q0</text>
-  <text x="329" y="438" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="600">Sortie Q1</text>
-
-  <!-- OR Reset for DFFs -->
-  <rect x="195" y="484" width="76" height="28" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-  <text x="233" y="502" text-anchor="middle" fill="#bae6fd" font-size="10.5" font-weight="600">OR (Reset)</text>
-  <path d="M 142 490 H 195 M 142 540 H 170 V 504 H 195" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
-  <path d="M 233 484 V 450 M 233 466 H 329 V 450" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
-  <path d="M 142 394 H 175 M 160 394 V 366 H 272 V 394 H 285" stroke="#818cf8" stroke-width="1.5" fill="none"/>
-  <line x1="257" y1="413" x2="285" y2="413" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
-
-  <!-- AND (Q1.Q0 = TIMEOUT) & RS Latch -->
-  <rect x="395" y="392" width="105" height="32" rx="5" fill="#450a0a" stroke="#f87171" stroke-width="1.5"/>
-  <text x="447" y="412" text-anchor="middle" fill="#fecaca" font-size="10.5" font-weight="700">TIMEOUT = Q1·Q0</text>
-  <line x1="373" y1="408" x2="395" y2="408" stroke="#f87171" stroke-width="1.8"/>
-
-  <rect x="382" y="464" width="122" height="72" rx="6" fill="#31102f" stroke="#f43f5e" stroke-width="1.8"/>
-  <text x="443" y="485" text-anchor="middle" fill="#fda4af" font-size="11.5" font-weight="700">Bascule RS (Latch)</text>
-  <text x="443" y="503" text-anchor="middle" fill="#e2e8f0" font-size="10">S = TIMEOUT | R = RESET</text>
-  <text x="443" y="523" text-anchor="middle" fill="#fb7185" font-size="11" font-weight="700">WDT_FAULT (W)</text>
-
-  <path d="M 447 424 V 464" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrowRed)"/>
-  <path d="M 170 540 H 443 V 536" stroke="#22c55e" stroke-width="1.6" fill="none"/>
-  <text x="275" y="575" text-anchor="middle" fill="#94a3b8" font-size="10.5">Compteur : 00 → 01 → 10 → 11 (verrouille W=1 jusqu'à MANUAL_RESET)</text>
-
-
-  <!-- ==================== BLOC 3 : H-BRIDGE INTERLOCK ==================== -->
-  <rect x="558" y="75" width="534" height="520" rx="10" fill="#172554" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,3"/>
-  <text x="576" y="98" fill="#7dd3fc" font-size="13" font-weight="700">BLOC 3 — Verrouillage Karnaugh Anti-Shoot-Through (Pont en H)</text>
-
-  <!-- MCU Commands -->
-  <rect x="578" y="135" width="120" height="28" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
-  <text x="638" y="153" text-anchor="middle" fill="#e0f2fe" font-size="11.5" font-weight="700">CMD_FWD (F)</text>
-
-  <rect x="578" y="185" width="120" height="28" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
-  <text x="638" y="203" text-anchor="middle" fill="#e0f2fe" font-size="11.5" font-weight="700">CMD_REV (R)</text>
-
-  <!-- Inter-block routing arrows -->
-  <path d="M 503 165 H 536 V 250 H 578" stroke="#22c55e" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
-  <rect x="578" y="236" width="120" height="28" rx="5" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
-  <text x="638" y="254" text-anchor="middle" fill="#d1fae5" font-size="11" font-weight="700">OBS_VALID (O)</text>
-
-  <path d="M 504 500 H 544 V 300 H 578" stroke="#ef4444" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
-  <rect x="578" y="286" width="120" height="28" rx="5" fill="#450a0a" stroke="#f87171" stroke-width="1.5"/>
-  <text x="638" y="304" text-anchor="middle" fill="#fee2e2" font-size="11" font-weight="700">WDT_FAULT (W)</text>
-
-  <!-- Karnaugh Logic Synthesis Boxes -->
-  <rect x="745" y="140" width="175" height="64" rx="8" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
-  <text x="832" y="164" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="700">AND Marche Avant</text>
-  <text x="832" y="188" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">F · R̄ · Ō · W̄</text>
-
-  <rect x="745" y="232" width="175" height="68" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-  <text x="832" y="255" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">AND Marche Arrière</text>
-  <text x="832" y="277" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">F̄ · R · W̄</text>
-  <text x="832" y="293" text-anchor="middle" fill="#94a3b8" font-size="9.5">(O éliminé : recul de dégagement)</text>
-
-  <rect x="745" y="335" width="175" height="68" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
-  <text x="832" y="358" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">Logique d'Alarme</text>
-  <text x="832" y="381" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="700">(F·R) + W + SENSOR_FAULT</text>
-
-  <!-- Connections inside Bloc 3 -->
-  <path d="M 698 149 H 745 M 698 199 H 722 V 172 H 745 M 698 250 H 730 V 184 H 745 M 698 300 H 737 V 194 H 745" stroke="#64748b" stroke-width="1.5" fill="none"/>
-  <path d="M 722 199 V 265 H 745 M 714 149 V 250 H 745 M 737 300 V 280 H 745" stroke="#64748b" stroke-width="1.5" fill="none"/>
-  <path d="M 714 250 V 355 H 745 M 737 300 V 370 H 745" stroke="#64748b" stroke-width="1.5" fill="none"/>
-  <path d="M 503 265 H 526 V 388 H 745" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3" fill="none"/>
-
-  <!-- Final Actuator Outputs -->
-  <rect x="952" y="153" width="122" height="38" rx="6" fill="#065f46" stroke="#22c55e" stroke-width="2"/>
-  <text x="1013" y="177" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">MOSFET_FWD</text>
-  <line x1="920" y1="172" x2="952" y2="172" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
-
-  <rect x="952" y="247" width="122" height="38" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
-  <text x="1013" y="271" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">MOSFET_REV</text>
-  <line x1="920" y1="266" x2="952" y2="266" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
-
-  <rect x="952" y="350" width="122" height="38" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
-  <text x="1013" y="374" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700">SYS_ALARM</text>
-  <line x1="920" y1="369" x2="952" y2="369" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arrowRed)"/>
-
-  <!-- Invariant Proof Callout Box inside Bloc 3 -->
-  <rect x="578" y="432" width="496" height="142" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-  <text x="826" y="458" text-anchor="middle" fill="#38bdf8" font-size="12.5" font-weight="700">Invariant Formel de Sécurité Matérielle (Zéro Court-Circuit)</text>
-  <text x="826" y="486" text-anchor="middle" fill="#f8fafc" font-size="13" font-family="Consolas, monospace">MOSFET_FWD · MOSFET_REV = (F · R̄ · Ō · W̄) · (F̄ · R · W̄)</text>
-  <text x="826" y="514" text-anchor="middle" fill="#4ade80" font-size="13" font-weight="700" font-family="Consolas, monospace">= (F · F̄) · (R · R̄) · Ō · W̄  ≡  0   ∀ (F, R, O, W) ∈ {0, 1}⁴</text>
-  <text x="826" y="548" text-anchor="middle" fill="#94a3b8" font-size="11">Même si le code C envoie la commande suicide (1, 1) ou fige en while(1), le pont en H est physiquement protégé.</text>
+  <rect x="30" y="85" width="1360" height="658" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+  <rect x="31" y="86" width="1358" height="656" fill="url(#grid)"/>
+  <g stroke="#1b4332" stroke-width="1.7" stroke-linecap="square">
+    <line x1="1000" y1="340" x2="1000" y2="410"/>
+    <line x1="1000" y1="340" x2="1020" y2="340"/>
+    <line x1="1000" y1="410" x2="1150" y2="410"/>
+    <line x1="1050" y1="210" x2="1080" y2="210"/>
+    <line x1="1050" y1="240" x2="1070" y2="240"/>
+    <line x1="1050" y1="300" x2="1100" y2="300"/>
+    <line x1="1050" y1="340" x2="1080" y2="340"/>
+    <line x1="1070" y1="200" x2="1070" y2="240"/>
+    <line x1="1070" y1="200" x2="1100" y2="200"/>
+    <line x1="1080" y1="210" x2="1080" y2="250"/>
+    <line x1="1080" y1="250" x2="1100" y2="250"/>
+    <line x1="1080" y1="320" x2="1080" y2="340"/>
+    <line x1="1080" y1="320" x2="1100" y2="320"/>
+    <line x1="1080" y1="340" x2="1160" y2="340"/>
+    <line x1="1130" y1="190" x2="1150" y2="190"/>
+    <line x1="1130" y1="260" x2="1170" y2="260"/>
+    <line x1="1130" y1="310" x2="1150" y2="310"/>
+    <line x1="1130" y1="380" x2="1160" y2="380"/>
+    <line x1="1150" y1="190" x2="1150" y2="200"/>
+    <line x1="1150" y1="200" x2="1170" y2="200"/>
+    <line x1="1150" y1="220" x2="1150" y2="310"/>
+    <line x1="1150" y1="220" x2="1170" y2="220"/>
+    <line x1="1150" y1="400" x2="1150" y2="410"/>
+    <line x1="1150" y1="400" x2="1160" y2="400"/>
+    <line x1="1160" y1="280" x2="1160" y2="340"/>
+    <line x1="1160" y1="280" x2="1170" y2="280"/>
+    <line x1="1190" y1="390" x2="1210" y2="390"/>
+    <line x1="1200" y1="210" x2="1260" y2="210"/>
+    <line x1="1200" y1="270" x2="1260" y2="270"/>
+    <line x1="1200" y1="410" x2="1200" y2="430"/>
+    <line x1="1200" y1="410" x2="1210" y2="410"/>
+    <line x1="1240" y1="400" x2="1260" y2="400"/>
+    <line x1="180" y1="190" x2="210" y2="190"/>
+    <line x1="180" y1="230" x2="230" y2="230"/>
+    <line x1="180" y1="270" x2="250" y2="270"/>
+    <line x1="210" y1="190" x2="210" y2="290"/>
+    <line x1="210" y1="190" x2="290" y2="190"/>
+    <line x1="210" y1="290" x2="210" y2="320"/>
+    <line x1="210" y1="290" x2="290" y2="290"/>
+    <line x1="210" y1="320" x2="280" y2="320"/>
+    <line x1="230" y1="210" x2="230" y2="230"/>
+    <line x1="230" y1="210" x2="290" y2="210"/>
+    <line x1="230" y1="230" x2="230" y2="360"/>
+    <line x1="230" y1="230" x2="290" y2="230"/>
+    <line x1="230" y1="360" x2="230" y2="380"/>
+    <line x1="230" y1="360" x2="280" y2="360"/>
+    <line x1="230" y1="380" x2="280" y2="380"/>
+    <line x1="250" y1="250" x2="250" y2="270"/>
+    <line x1="250" y1="250" x2="290" y2="250"/>
+    <line x1="250" y1="270" x2="250" y2="420"/>
+    <line x1="250" y1="270" x2="290" y2="270"/>
+    <line x1="250" y1="420" x2="280" y2="420"/>
+    <line x1="320" y1="200" x2="340" y2="200"/>
+    <line x1="320" y1="240" x2="340" y2="240"/>
+    <line x1="320" y1="280" x2="390" y2="280"/>
+    <line x1="340" y1="200" x2="340" y2="210"/>
+    <line x1="340" y1="210" x2="350" y2="210"/>
+    <line x1="340" y1="230" x2="340" y2="240"/>
+    <line x1="340" y1="230" x2="350" y2="230"/>
+    <line x1="340" y1="340" x2="360" y2="340"/>
+    <line x1="340" y1="400" x2="360" y2="400"/>
+    <line x1="350" y1="550" x2="440" y2="550"/>
+    <line x1="350" y1="650" x2="380" y2="650"/>
+    <line x1="350" y1="690" x2="380" y2="690"/>
+    <line x1="360" y1="340" x2="360" y2="360"/>
+    <line x1="360" y1="360" x2="380" y2="360"/>
+    <line x1="360" y1="380" x2="360" y2="400"/>
+    <line x1="360" y1="380" x2="380" y2="380"/>
+    <line x1="380" y1="220" x2="390" y2="220"/>
+    <line x1="380" y1="650" x2="380" y2="660"/>
+    <line x1="380" y1="660" x2="400" y2="660"/>
+    <line x1="380" y1="680" x2="380" y2="690"/>
+    <line x1="380" y1="680" x2="400" y2="680"/>
+    <line x1="380" y1="690" x2="800" y2="690"/>
+    <line x1="390" y1="220" x2="390" y2="230"/>
+    <line x1="390" y1="230" x2="400" y2="230"/>
+    <line x1="390" y1="250" x2="390" y2="280"/>
+    <line x1="390" y1="250" x2="400" y2="250"/>
+    <line x1="410" y1="370" x2="450" y2="370"/>
+    <line x1="430" y1="240" x2="450" y2="240"/>
+    <line x1="430" y1="670" x2="490" y2="670"/>
+    <line x1="440" y1="510" x2="440" y2="550"/>
+    <line x1="440" y1="510" x2="630" y2="510"/>
+    <line x1="440" y1="550" x2="460" y2="550"/>
+    <line x1="450" y1="210" x2="450" y2="240"/>
+    <line x1="450" y1="210" x2="610" y2="210"/>
+    <line x1="450" y1="240" x2="610" y2="240"/>
+    <line x1="450" y1="340" x2="450" y2="370"/>
+    <line x1="450" y1="340" x2="610" y2="340"/>
+    <line x1="450" y1="370" x2="610" y2="370"/>
+    <line x1="450" y1="570" x2="450" y2="610"/>
+    <line x1="450" y1="570" x2="460" y2="570"/>
+    <line x1="450" y1="610" x2="510" y2="610"/>
+    <line x1="490" y1="580" x2="490" y2="670"/>
+    <line x1="490" y1="670" x2="670" y2="670"/>
+    <line x1="500" y1="550" x2="520" y2="550"/>
+    <line x1="500" y1="570" x2="510" y2="570"/>
+    <line x1="510" y1="570" x2="510" y2="610"/>
+    <line x1="520" y1="520" x2="520" y2="550"/>
+    <line x1="520" y1="520" x2="530" y2="520"/>
+    <line x1="520" y1="550" x2="540" y2="550"/>
+    <line x1="530" y1="590" x2="530" y2="620"/>
+    <line x1="530" y1="590" x2="550" y2="590"/>
+    <line x1="530" y1="620" x2="710" y2="620"/>
+    <line x1="540" y1="550" x2="540" y2="630"/>
+    <line x1="540" y1="550" x2="550" y2="550"/>
+    <line x1="540" y1="630" x2="720" y2="630"/>
+    <line x1="610" y1="570" x2="640" y2="570"/>
+    <line x1="630" y1="510" x2="630" y2="550"/>
+    <line x1="630" y1="550" x2="640" y2="550"/>
+    <line x1="670" y1="580" x2="670" y2="670"/>
+    <line x1="680" y1="550" x2="700" y2="550"/>
+    <line x1="700" y1="520" x2="700" y2="550"/>
+    <line x1="700" y1="520" x2="710" y2="520"/>
+    <line x1="700" y1="550" x2="710" y2="550"/>
+    <line x1="710" y1="550" x2="710" y2="620"/>
+    <line x1="710" y1="550" x2="730" y2="550"/>
+    <line x1="720" y1="570" x2="720" y2="630"/>
+    <line x1="720" y1="570" x2="730" y2="570"/>
+    <line x1="760" y1="560" x2="810" y2="560"/>
+    <line x1="790" y1="430" x2="930" y2="430"/>
+    <line x1="790" y1="570" x2="810" y2="570"/>
+    <line x1="800" y1="580" x2="800" y2="690"/>
+    <line x1="800" y1="580" x2="810" y2="580"/>
+    <line x1="800" y1="690" x2="840" y2="690"/>
+    <line x1="840" y1="590" x2="840" y2="690"/>
+    <line x1="850" y1="560" x2="870" y2="560"/>
+    <line x1="870" y1="530" x2="870" y2="560"/>
+    <line x1="870" y1="530" x2="890" y2="530"/>
+    <line x1="870" y1="560" x2="890" y2="560"/>
+    <line x1="890" y1="560" x2="890" y2="570"/>
+    <line x1="890" y1="570" x2="900" y2="570"/>
+    <line x1="930" y1="420" x2="930" y2="430"/>
+    <line x1="930" y1="420" x2="940" y2="420"/>
+    <line x1="940" y1="180" x2="970" y2="180"/>
+    <line x1="940" y1="240" x2="990" y2="240"/>
+    <line x1="940" y1="300" x2="1020" y2="300"/>
+    <line x1="940" y1="340" x2="1000" y2="340"/>
+    <line x1="940" y1="420" x2="940" y2="430"/>
+    <line x1="940" y1="430" x2="1200" y2="430"/>
+    <line x1="970" y1="180" x2="1100" y2="180"/>
+    <line x1="970" y1="180" x2="970" y2="210"/>
+    <line x1="970" y1="210" x2="1020" y2="210"/>
+    <line x1="970" y1="210" x2="970" y2="370"/>
+    <line x1="970" y1="370" x2="1100" y2="370"/>
+    <line x1="990" y1="240" x2="1020" y2="240"/>
+    <line x1="990" y1="240" x2="990" y2="270"/>
+    <line x1="990" y1="270" x2="1100" y2="270"/>
+    <line x1="990" y1="270" x2="990" y2="390"/>
+    <line x1="990" y1="390" x2="1100" y2="390"/>
+  </g>
+  <g fill="#111827">
+    <circle cx="210" cy="190" r="2.8"/>
+    <circle cx="210" cy="290" r="2.8"/>
+    <circle cx="230" cy="230" r="2.8"/>
+    <circle cx="230" cy="360" r="2.8"/>
+    <circle cx="250" cy="270" r="2.8"/>
+    <circle cx="380" cy="690" r="2.8"/>
+    <circle cx="440" cy="550" r="2.8"/>
+    <circle cx="450" cy="240" r="2.8"/>
+    <circle cx="450" cy="370" r="2.8"/>
+    <circle cx="490" cy="670" r="2.8"/>
+    <circle cx="520" cy="550" r="2.8"/>
+    <circle cx="540" cy="550" r="2.8"/>
+    <circle cx="700" cy="550" r="2.8"/>
+    <circle cx="710" cy="550" r="2.8"/>
+    <circle cx="800" cy="690" r="2.8"/>
+    <circle cx="870" cy="560" r="2.8"/>
+    <circle cx="970" cy="180" r="2.8"/>
+    <circle cx="970" cy="210" r="2.8"/>
+    <circle cx="990" cy="240" r="2.8"/>
+    <circle cx="990" cy="270" r="2.8"/>
+    <circle cx="1000" cy="340" r="2.8"/>
+    <circle cx="1080" cy="340" r="2.8"/>
+  </g>
+  <line x1="1260" y1="210" x2="1262" y2="210" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="1271" cy="210" r="9" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <text x="1271" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="1286" y="214" text-anchor="start" font-size="11" font-weight="600" fill="#111827">MOSFET_FWD</text>
+  <line x1="1260" y1="270" x2="1262" y2="270" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="1271" cy="270" r="9" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <text x="1271" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="1286" y="274" text-anchor="start" font-size="11" font-weight="600" fill="#111827">MOSFET_REV</text>
+  <line x1="1260" y1="400" x2="1262" y2="400" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="1271" cy="400" r="9" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <text x="1271" y="404" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="1286" y="404" text-anchor="start" font-size="11" font-weight="600" fill="#111827">SYS_ALARM</text>
+  <rect x="160" y="181" width="18" height="18" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <line x1="178" y1="190" x2="180" y2="190" stroke="#111827" stroke-width="1.5"/>
+  <text x="169" y="194" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="154" y="194" text-anchor="end" font-size="11" font-weight="600" fill="#111827">S1_Capteur1</text>
+  <rect x="160" y="221" width="18" height="18" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <line x1="178" y1="230" x2="180" y2="230" stroke="#111827" stroke-width="1.5"/>
+  <text x="169" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="154" y="234" text-anchor="end" font-size="11" font-weight="600" fill="#111827">S2_Capteur2</text>
+  <rect x="160" y="261" width="18" height="18" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <line x1="178" y1="270" x2="180" y2="270" stroke="#111827" stroke-width="1.5"/>
+  <text x="169" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="154" y="274" text-anchor="end" font-size="11" font-weight="600" fill="#111827">S3_Capteur3</text>
+  <rect x="330" y="541" width="18" height="18" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <line x1="348" y1="550" x2="350" y2="550" stroke="#111827" stroke-width="1.5"/>
+  <text x="339" y="554" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="324" y="554" text-anchor="end" font-size="11" font-weight="600" fill="#111827">WDT_CLK</text>
+  <rect x="330" y="641" width="18" height="18" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <line x1="348" y1="650" x2="350" y2="650" stroke="#111827" stroke-width="1.5"/>
+  <text x="339" y="654" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="324" y="654" text-anchor="end" font-size="11" font-weight="600" fill="#111827">HEARTBEAT_MCU</text>
+  <rect x="330" y="681" width="18" height="18" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <line x1="348" y1="690" x2="350" y2="690" stroke="#111827" stroke-width="1.5"/>
+  <text x="339" y="694" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="324" y="694" text-anchor="end" font-size="11" font-weight="600" fill="#111827">MANUAL_RESET</text>
+  <line x1="530" y1="520" x2="532" y2="520" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="541" cy="520" r="9" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <text x="541" y="524" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="556" y="524" text-anchor="start" font-size="11" font-weight="600" fill="#111827">CNT_Q0</text>
+  <line x1="610" y1="210" x2="612" y2="210" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="621" cy="210" r="9" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <text x="621" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="636" y="214" text-anchor="start" font-size="11" font-weight="600" fill="#111827">OBS_VALID</text>
+  <polygon points="610,240 618,231 685.2,231 685.2,249 618,249" fill="#fefce8" stroke="#374151" stroke-width="1.2"/>
+  <text x="650.6" y="243.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1f2937">OBS_VALID</text>
+  <line x1="610" y1="340" x2="612" y2="340" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="621" cy="340" r="9" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <text x="621" y="344" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="636" y="344" text-anchor="start" font-size="11" font-weight="600" fill="#111827">SENSOR_FAULT</text>
+  <polygon points="610,370 618,361 705.6,361 705.6,379 618,379" fill="#fefce8" stroke="#374151" stroke-width="1.2"/>
+  <text x="660.8" y="373.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1f2937">SENSOR_FAULT</text>
+  <line x1="710" y1="520" x2="712" y2="520" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="721" cy="520" r="9" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <text x="721" y="524" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="736" y="524" text-anchor="start" font-size="11" font-weight="600" fill="#111827">CNT_Q1</text>
+  <polygon points="790,430 782,421 694.4,421 694.4,439 782,439" fill="#fefce8" stroke="#374151" stroke-width="1.2"/>
+  <text x="739.2" y="433.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1f2937">SENSOR_FAULT</text>
+  <rect x="776" y="563" width="14" height="14" fill="#f1f5f9" stroke="#475569" stroke-width="1.1"/>
+  <text x="783" y="573.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">1</text>
+  <line x1="890" y1="530" x2="892" y2="530" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="901" cy="530" r="9" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <text x="901" y="534" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="916" y="534" text-anchor="start" font-size="11" font-weight="600" fill="#111827">WDT_FAULT</text>
+  <polygon points="900,570 908,561 975.2,561 975.2,579 908,579" fill="#fefce8" stroke="#374151" stroke-width="1.2"/>
+  <text x="940.6" y="573.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1f2937">WDT_FAULT</text>
+  <rect x="920" y="171" width="18" height="18" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <line x1="938" y1="180" x2="940" y2="180" stroke="#111827" stroke-width="1.5"/>
+  <text x="929" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="914" y="184" text-anchor="end" font-size="11" font-weight="600" fill="#111827">CMD_FWD</text>
+  <rect x="920" y="231" width="18" height="18" fill="#f8fafc" stroke="#111827" stroke-width="1.5"/>
+  <line x1="938" y1="240" x2="940" y2="240" stroke="#111827" stroke-width="1.5"/>
+  <text x="929" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">0</text>
+  <text x="914" y="244" text-anchor="end" font-size="11" font-weight="600" fill="#111827">CMD_REV</text>
+  <polygon points="940,300 932,291 864.8,291 864.8,309 932,309" fill="#fefce8" stroke="#374151" stroke-width="1.2"/>
+  <text x="899.4" y="303.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1f2937">OBS_VALID</text>
+  <polygon points="940,340 932,331 864.8,331 864.8,349 932,349" fill="#fefce8" stroke="#374151" stroke-width="1.2"/>
+  <text x="899.4" y="343.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1f2937">WDT_FAULT</text>
+  <polygon points="1020,201 1020,219 1043,210" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="1046.5" cy="210" r="3.2" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <polygon points="1020,231 1020,249 1043,240" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="1046.5" cy="240" r="3.2" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <polygon points="1020,291 1020,309 1043,300" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="1046.5" cy="300" r="3.2" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <polygon points="1020,331 1020,349 1043,340" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="1046.5" cy="340" r="3.2" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <path d="M 1100 175 L 1115 175 A 15 15 0 0 1 1115 205 L 1100 205 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 1100 245 L 1115 245 A 15 15 0 0 1 1115 275 L 1100 275 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 1100 295 L 1115 295 A 15 15 0 0 1 1115 325 L 1100 325 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 1100 365 L 1115 365 A 15 15 0 0 1 1115 395 L 1100 395 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 1158 375 Q 1176 375 1190 390 Q 1176 405 1158 405 Q 1166 390 1158 375 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 1170 195 L 1185 195 A 15 15 0 0 1 1185 225 L 1170 225 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 1170 255 L 1185 255 A 15 15 0 0 1 1185 285 L 1170 285 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 1208 385 Q 1226 385 1240 400 Q 1226 415 1208 415 Q 1216 400 1208 385 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 290 185 L 305 185 A 15 15 0 0 1 305 215 L 290 215 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 290 225 L 305 225 A 15 15 0 0 1 305 255 L 290 255 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 290 265 L 305 265 A 15 15 0 0 1 305 295 L 290 295 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="280" y1="320" x2="292" y2="320" stroke="#111827" stroke-width="1.6"/>
+  <line x1="280" y1="360" x2="292" y2="360" stroke="#111827" stroke-width="1.6"/>
+  <path d="M 286 315 Q 298 340 286 365" fill="none" stroke="#111827" stroke-width="1.6"/>
+  <path d="M 292 315 Q 320 315 340 340 Q 320 365 292 365 Q 304 340 292 315 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="280" y1="380" x2="292" y2="380" stroke="#111827" stroke-width="1.6"/>
+  <line x1="280" y1="420" x2="292" y2="420" stroke="#111827" stroke-width="1.6"/>
+  <path d="M 286 375 Q 298 400 286 425" fill="none" stroke="#111827" stroke-width="1.6"/>
+  <path d="M 292 375 Q 320 375 340 400 Q 320 425 292 425 Q 304 400 292 375 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 348 205 Q 366 205 380 220 Q 366 235 348 235 Q 356 220 348 205 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 378 355 Q 396 355 410 370 Q 396 385 378 385 Q 386 370 378 355 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 398 225 Q 416 225 430 240 Q 416 255 398 255 Q 406 240 398 225 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 398 655 Q 416 655 430 670 Q 416 685 398 685 Q 406 670 398 655 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="550" y1="550" x2="562" y2="550" stroke="#111827" stroke-width="1.6"/>
+  <line x1="550" y1="590" x2="562" y2="590" stroke="#111827" stroke-width="1.6"/>
+  <path d="M 556 545 Q 568 570 556 595" fill="none" stroke="#111827" stroke-width="1.6"/>
+  <path d="M 562 545 Q 590 545 610 570 Q 590 595 562 595 Q 574 570 562 545 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 730 545 L 745 545 A 15 15 0 0 1 745 575 L 730 575 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="460" y="540" width="40" height="40" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <polyline points="460,546 466,550 460,554" fill="none" stroke="#111827" stroke-width="1.3"/>
+  <text x="465" y="573" font-size="9.5" font-weight="700" fill="#111827">D</text>
+  <text x="495" y="553" text-anchor="end" font-size="9.5" font-weight="700" fill="#111827">Q</text>
+  <text x="495" y="573" text-anchor="end" font-size="9.5" font-weight="700" fill="#111827">Q&#772;</text>
+  <text x="490" y="578" text-anchor="middle" font-size="8" fill="#475569">R</text>
+  <rect x="640" y="540" width="40" height="40" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <polyline points="640,546 646,550 640,554" fill="none" stroke="#111827" stroke-width="1.3"/>
+  <text x="645" y="573" font-size="9.5" font-weight="700" fill="#111827">D</text>
+  <text x="675" y="553" text-anchor="end" font-size="9.5" font-weight="700" fill="#111827">Q</text>
+  <text x="675" y="573" text-anchor="end" font-size="9.5" font-weight="700" fill="#111827">Q&#772;</text>
+  <text x="670" y="578" text-anchor="middle" font-size="8" fill="#475569">R</text>
+  <rect x="810" y="550" width="40" height="40" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <text x="814" y="563" font-size="9.5" font-weight="700" fill="#111827">S</text>
+  <text x="814" y="573" font-size="8" fill="#475569">C</text>
+  <text x="814" y="583" font-size="9.5" font-weight="700" fill="#111827">R</text>
+  <text x="845" y="563" text-anchor="end" font-size="9.5" font-weight="700" fill="#111827">Q</text>
+  <text x="840" y="588" text-anchor="middle" font-size="8" fill="#475569">CLR</text>
+  <text x="58" y="158" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">BLOC 1 : Voteur Majoritaire Capteurs 2/3 &amp; Diagnostic (Karnaugh #1)</text>
+  <text x="205" y="493" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">BLOC 2 : Watchdog Materiel (Compteur Synchrone 2-bits Bascules D + Latch RS)</text>
+  <text x="710.0" y="114" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0f172a">SafeDrive-HW : Superviseur Materiel Fail-Safe (TMR 2/3 + Watchdog Synchrone + Interlock Pont en H)</text>
+  <text x="775" y="158" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">BLOC 3 : Verrouillage Pont en H Anti-Court-Circuit (Karnaugh #2)</text>
+  <line x1="30" y1="718" x2="1390" y2="718" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="48" y="734" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#475569">Schéma extrait de logisim/SafeDrive_HW.circ — Logisim-evolution v5.1.0 (Symboles ANSI/IEEE Std 91-1984)</text>
+  <text x="1375" y="734" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#475569">Vecteurs de test : 19/19</text>
 </svg>
