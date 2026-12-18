@@ -1,6 +1,6 @@
 <div align="center">
 
-# SafeDrive-HW : Superviseur Matériel Fail-Safe & Firmware C
+# SafeDrive-HW  Superviseur Matériel Fail-Safe & Firmware C
 
 **Protection matérielle déterministe contre les courts-circuits de pont en H (*Shoot-Through*), les défaillances isolées de capteurs (TMR 2/3) et le gel logiciel du microcontrôleur (*Watchdog* synchrone)**
 
@@ -242,5 +242,4 @@ SafeDrive-HW/
 
 ## Auteur
 
-**Abderrahman Azzik** : Élève-ingénieur à l'ENSA Berrechid  
-GitHub : [github.com/abderrahman-ai](https://github.com/abderrahman-ai)
+**Abderrahman Azzik** : Élève-ingénieur
